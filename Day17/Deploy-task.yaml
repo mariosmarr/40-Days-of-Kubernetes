@@ -18,9 +18,11 @@ spec:
         - containerPort: 80
         resources:
           limits:
+            memory: 256Mi 
             cpu: 500m
           requests:
             cpu: 200m
+            memory: 128Mi
 ---
 apiVersion: v1
 kind: Service
