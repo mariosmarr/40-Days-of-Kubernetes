@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volume
+  labels:
+    name: volume-pod
+spec:
+  containers:
+  - name: mycontainer
+    image: busybox:1.28
+    command: ['sh','-c','echo waiting for the app to start && sleep 3600']
+    volumeMounts:
+    - name: myconf
+      mountPath: "/etc/foo"
+      readOnly: true
+  volumes:
+  - name: myconf
+    configMap:
+      name: myconf
+  
